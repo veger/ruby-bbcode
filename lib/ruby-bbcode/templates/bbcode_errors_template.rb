@@ -65,7 +65,7 @@ module RubyBBCode::Templates
     def self.error_attribute(errors)
       # Escape (double) quotes so the JSON can be generated properly (and parsed properly by JavaScript)
       escapedErrors = errors.map { |error| error.gsub('"', '&quot;').gsub("'", '&#39;') }
-      "data-bbcode-errors='#{JSON.fast_generate(escapedErrors)}'"
+      "data-bbcode-errors='#{JSON.generate(escapedErrors)}'"
     end
   end
 end
