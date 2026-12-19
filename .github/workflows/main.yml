@@ -8,6 +8,8 @@ on:
 
 jobs:
   test:
+    # Ruby head is a development version, dependencies might not support it (yet)
+    continue-on-error: ${{ matrix.ruby == 'head' }}
     strategy:
       fail-fast: false
       matrix:
