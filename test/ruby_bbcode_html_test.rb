@@ -227,6 +227,31 @@ class RubyBbcodeHtmlTest < Minitest::Test
     assert_equal '[unknown]This is an unknown tag[/unknown]', '[unknown]This is an unknown tag[/unknown]'.bbcode_to_html
   end
 
+  def test_no_javascript_url_using_newline
+    assert_raises RuntimeError do
+      "[url]javascript:alert(document.domain)//\n/home[/url]".bbcode_to_html
+    end
+    assert_raises RuntimeError do
+      "[url=javascript:alert(document.domain)//\n/home]click[/url]".bbcode_to_html
+    end
+  end
+
+  def test_no_javascript_url_using_named_param
+    assert_raises RuntimeError do
+      "[url url='javascript:alert(document.domain)']click[/url]".bbcode_to_html
+    end
+  end
+
+  def test_named_url_param
+    assert_equal '<a href="http://google.com">Google</a>', "[url url='http://google.com']Google[/url]".bbcode_to_html
+  end
+
+  def test_no_image_size_using_newline
+    assert_raises RuntimeError do
+      "[img=1x1\nfoo]http://www.ruby-lang.org/images/logo.gif[/img]".bbcode_to_html
+    end
+  end
+
   def test_raised_exceptions
     # Test whether exceptions are raised when the BBCode contains errors
     assert_raises RuntimeError do

@@ -72,6 +72,8 @@ class RubyBbcodeValidityTest < Minitest::Test
     assert_equal ['The URL should start with http:// https://, ftp:// or /, instead of \'index.html\''], '[url=index.html]Home[/url]'.bbcode_check_validity
     assert_equal ['The URL should start with http:// https://, ftp:// or /, instead of \'www.google.com\''], '[url=www.google.com]Google[/url]'.bbcode_check_validity
     assert_equal ['The URL should start with http:// https://, ftp:// or /, instead of \'htfp://www.google.com\''], '[url]htfp://www.google.com[/url]'.bbcode_check_validity
+    assert_equal ["The URL should start with http:// https://, ftp:// or /, instead of 'javascript:alert(1)//\n/home'"], "[url]javascript:alert(1)//\n/home[/url]".bbcode_check_validity
+    assert_equal ["The URL should start with http:// https://, ftp:// or /, instead of 'javascript:alert(1)'"], "[url url='javascript:alert(1)']Home[/url]".bbcode_check_validity
   end
 
   def test_no_ending_tag

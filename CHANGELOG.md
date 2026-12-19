@@ -3,6 +3,12 @@ Upcoming
 
 * Bump minimum ruby version to 2.5.0
 
+Version 2.1.2 - 19-Dec-2026
+---------------------------
+
+* Security: fix XSS via javascript: URLs in [url] tags. The URL check could be bypassed with a multi-line URL or with a named parameter ([url url='...']) (GHSA-cjq4-4wg5-grg6)
+* Named parameters of single-parameter tags ([url], [size], [color], [quote]) are now checked against the same format as quick parameters
+
 Version 2.1.1 - 27-May-2020
 ---------------------------
 
