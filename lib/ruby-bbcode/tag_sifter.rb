@@ -1,4 +1,5 @@
 require 'active_support/core_ext/array/conversions'
+require 'active_support/core_ext/object/blank'
 
 module RubyBBCode
   # TagSifter is in charge of building up the BBTree with nodes as it parses through the
