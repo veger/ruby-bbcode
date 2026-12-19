@@ -1,9 +1,13 @@
 Upcoming
 --------
 
+Version 2.2.0 - 19-Dec-2026
+---------------------------
+
 * Bump minimum ruby version to 2.5.0
 * Fix NoMethodError (blank?) on invalid input with recent ActiveSupport versions
 * Fix NoMethodError (fast_generate) in bbcode_show_errors with json 3.x
+* Require MFA for publishing the gem, and add changelog/source code links to the gem metadata
 
 Version 2.1.2 - 19-Dec-2026
 ---------------------------
