@@ -78,7 +78,7 @@ module RubyBBCode
         only_allow: [],
         require_between: true,
         allow_quick_param: true, allow_between_as_param: false, block_tag: true,
-        quick_param_format: /^(\d+)x(\d+)$/,
+        quick_param_format: /\A(\d+)x(\d+)\z/,
         param_tokens: [{ token: :width, prefix: 'width="', postfix: '" ', optional: true },
                        { token: :height, prefix: 'height="', postfix: '" ', optional: true }],
         quick_param_format_description: 'The image parameters \'%param%\' are incorrect, \'<width>x<height>\' excepted'
@@ -89,7 +89,7 @@ module RubyBBCode
         example: '[url]http://www.google.com/[/url].',
         require_between: true,
         allow_quick_param: true, allow_between_as_param: true,
-        quick_param_format: %r{^((((http|https|ftp)://)|/).+)$},
+        quick_param_format: %r{\A((((http|https|ftp)://)|/).+)\z},
         quick_param_format_description: 'The URL should start with http:// https://, ftp:// or /, instead of \'%param%\'',
         param_tokens: [{ token: :url }]
       },
@@ -116,6 +116,7 @@ module RubyBBCode
         example: '[color=red]This is red[/color]',
         allow_quick_param: true, allow_between_as_param: false,
         quick_param_format: /(([a-z]+)|(#[0-9a-f]{6}))/i,
+        quick_param_format_description: 'The color parameter \'%param%\' is incorrect, a color name or #rrggbb value is expected',
         param_tokens: [{ token: :color }]
       },
       :youtube => {

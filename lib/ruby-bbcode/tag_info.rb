@@ -99,6 +99,26 @@ module RubyBBCode
 
     protected
 
+    # Tags with a single parameter accept it both as quick parameter ([tag=value]) and as named
+    # parameter ([tag name=value]). Apply the quick parameter format to the named form as well,
+    # so it cannot be used to bypass the format check (e.g. a javascript: URL in [url url='...']).
+    def validate_named_param_format!(ti)
+      format = @definition[:quick_param_format]
+      param_tokens = @definition[:param_tokens]
+      return if format.nil? || param_tokens.nil? || param_tokens.length != 1
+
+      token = param_tokens[0][:token]
+      value = ti[:params][token]
+      return if value.nil?
+
+      value_array = value.scan(format)[0]
+      if value_array.nil?
+        ti[:invalid_quick_param] = value
+      else
+        ti[:params][token] = value_array[0]
+      end
+    end
+
     # Returns a default info structure used by all tags
     def default_tag_info(tag_info)
       {
@@ -149,6 +169,7 @@ module RubyBBCode
             value = param_info[2] || param_info[5] || param_info[8]
             ti[:params][param.to_sym] = value
           end
+          validate_named_param_format!(ti)
         end
       else
         # Plain text
