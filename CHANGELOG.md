@@ -2,6 +2,8 @@ Upcoming
 --------
 
 * Bump minimum ruby version to 2.5.0
+* Fix NoMethodError (blank?) on invalid input with recent ActiveSupport versions
+* Fix NoMethodError (fast_generate) in bbcode_show_errors with json 3.x
 
 Version 2.1.2 - 19-Dec-2026
 ---------------------------
