@@ -5,7 +5,7 @@ PATH
       activesupport (>= 4.2.2)
 
 GEM
-  remote: http://rubygems.org/
+  remote: https://rubygems.org/
   specs:
     activesupport (8.1.4.1)
       base64

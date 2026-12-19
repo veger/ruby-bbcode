@@ -43,7 +43,7 @@ gem 'ruby-bbcode'
 
 Or to use the source code from the repository:
 ```ruby
-gem 'ruby-bbcode', :git => 'git://github.com/veger/ruby-bbcode.git'
+gem 'ruby-bbcode', git: 'https://github.com/veger/ruby-bbcode.git'
 ```
 
 Run

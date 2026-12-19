@@ -13,7 +13,7 @@ Gem::Specification.new do |s|
   s.required_ruby_version = '>= 2.5.0'
   s.author      = 'Maarten Bezemer'
   s.email       = 'maarten.bezemer@gmail.com'
-  s.homepage    = 'http://github.com/veger/ruby-bbcode'
+  s.homepage    = 'https://github.com/veger/ruby-bbcode'
   s.summary     = "ruby-bbcode-#{s.version}"
   s.description = 'Convert BBCode to HTML and check whether the BBCode is valid.'
   s.license     = 'MIT'
