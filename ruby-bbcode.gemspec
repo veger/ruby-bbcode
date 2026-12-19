@@ -17,6 +17,12 @@ Gem::Specification.new do |s|
   s.summary     = "ruby-bbcode-#{s.version}"
   s.description = 'Convert BBCode to HTML and check whether the BBCode is valid.'
   s.license     = 'MIT'
+  s.metadata    = {
+    'changelog_uri' => 'https://github.com/veger/ruby-bbcode/blob/master/CHANGELOG.md',
+    'source_code_uri' => 'https://github.com/veger/ruby-bbcode',
+    'bug_tracker_uri' => 'https://github.com/veger/ruby-bbcode/issues',
+    'rubygems_mfa_required' => 'true'
+  }
 
   s.files = Dir['lib/**/*'] + ['MIT-LICENSE', 'Rakefile', 'README.md', 'CHANGELOG.md']
   s.test_files = Dir['test/**/*']
